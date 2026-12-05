@@ -45,9 +45,16 @@ app.post('/login', authCtrl.login);
 
 // 4. Rutas Chofer / Conductor
 app.post('/api/chofer/ubicacion', verificarToken, soloRol('Conductor', 'chofer'), async (req, res) => {
-  const { latitud, longitud } = req.body;
-  console.log(`GPS Chofer ${req.usuario.id}: ${latitud}, ${longitud}`);
+  const lat = req.body.lat ?? req.body.latitud;
+  const lng = req.body.lng ?? req.body.longitud;
+  console.log(`GPS Chofer ${req.usuario.id}: ${lat}, ${lng}`);
   res.json({ mensaje: 'Ubicación actualizada' });
+});
+
+app.post('/api/chofer/incidencia', verificarToken, soloRol('Conductor', 'chofer'), async (req, res) => {
+  const { tipo, descripcion } = req.body;
+  console.log(`Incidencia Chofer ${req.usuario.id} [${tipo}]: ${descripcion}`);
+  res.json({ mensaje: 'Incidencia registrada' });
 });
 
 app.post('/api/chofer/push-token', verificarToken, soloRol('Conductor', 'chofer'), async (req, res) => {
