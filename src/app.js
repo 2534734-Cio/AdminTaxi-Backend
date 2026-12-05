@@ -42,6 +42,7 @@ function soloRol(...rolesPermitidos) {
 // 3. Ruta de Autenticación (acepta /api/auth/login y /login)
 app.post('/api/auth/login', authCtrl.login);
 app.post('/login', authCtrl.login);
+app.post('/api/auth/registro', authCtrl.registro);
 
 // 4. Rutas Chofer / Conductor
 app.post('/api/chofer/ubicacion', verificarToken, soloRol('Conductor', 'chofer'), async (req, res) => {
