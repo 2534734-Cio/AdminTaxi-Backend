@@ -8,7 +8,7 @@ const login = async (req, res) => {
     const { password } = req.body;
 
     if (!identificador || !password) {
-      return res.status(400).json({ message: 'Usuario/correo y contraseña requeridos' });
+     return res.status(400).json({ message: 'Usuario/correo y contraseña requeridos', mensaje: 'Usuario/correo y contraseña requeridos' });
     }
 
     const pool = await getPool();
@@ -25,7 +25,7 @@ const login = async (req, res) => {
     const usuario = result.recordset[0];
 
     if (!usuario || !usuario.PasswordHash) {
-      return res.status(401).json({ message: 'Credenciales inválidas' });
+      return res.status(401).json({ message: 'Credenciales inválidas', mensaje: 'Credenciales inválidas' });
     }
 
     const passwordValido = await bcrypt.compare(password, usuario.PasswordHash);
@@ -54,7 +54,7 @@ const login = async (req, res) => {
     });
   } catch (error) {
     console.error('Error en login:', error);
-    return res.status(500).json({ message: 'Error interno del servidor' });
+ return res.status(500).json({ message: 'Error interno del servidor', mensaje: 'Error interno del servidor' });
   }
 };
 
